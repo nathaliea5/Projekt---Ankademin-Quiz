@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ankademin Resequiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Ankademins resequiz</h1>
+        <button id="theme-toggle" type="button" aria-label="Byt mellan dark mode och light mode"></button>
+    </header>
+
+    <main>
+        <!-- Startsida -->
+        <section id="start" class="card">
+            <p>Ankademin planerar en studieresa. Hur bra koll har du på resor och geografi? Svara på 12 frågor och få
+                feedback direkt.</p>
+            <p id="highscore"></p>
+            <button id="start-btn" class="primary" type="button">Starta quizet</button>
+        </section>
+
+        <!-- Quiz: en fråga i taget -->
+        <section id="quiz" class="card" hidden>
+            <p id="progress"></p>
+            <form id="question-form">
+                <fieldset>
+                    <legend id="question-text"></legend>
+                    <p id="hint"></p>
+                    <div id="options"></div>
+                </fieldset>
+                <p id="feedback" role="status"></p>
+                <button id="action-btn" class="primary" type="submit"></button>
+            </form>
+        </section>
+
+        <!-- Resultat -->
+        <section id="result" class="card" hidden>
+            <h2 id="result-score"></h2>
+            <p id="result-message"></p>
+            <p id="result-highscore"></p>
+            <ol id="review"></ol>
+            <button id="restart-btn" class="primary" type="button">Spela igen</button>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
