@@ -1,7 +1,10 @@
+/* ---------- Färger (light och dark mode) ---------- */
 :root {
-    --bg: #fbf8ef;
+    --bg-1: #bff0e6;
+    --bg-2: #fff3c4;
+    --bg-3: #ffd6c2;
     --text: #1f2430;
-    --card: #ffffff;
+    --card: #fff;
     --border: #d9d3c0;
     --accent: #f2b705;
     --accent-text: #1f2430;
@@ -10,42 +13,40 @@
     --bad: #c62828;
 }
 
-
 [data-theme="dark"] {
-    --bg: #14171f;
+    --bg-1: #0b2a33;
+    --bg-2: #14171f;
+    --bg-3: #2a1a3a;
     --text: #eef0f5;
     --card: #1e232e;
     --border: #3a4152;
-    --accent: #f2b705;
     --accent-text: #14171f;
     --good: #5fd283;
     --ok: #ffb347;
     --bad: #ff7a7a;
 }
 
-
+/* ---------- Grund och layout ---------- */
 * {
     box-sizing: border-box;
 }
 
-
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    padding: 1.5rem 1rem;
+    background: linear-gradient(120deg, var(--bg-1), var(--bg-2), var(--bg-3)) fixed;
     color: var(--text);
     font: 1.05rem/1.5 Georgia, "Times New Roman", serif;
-    padding: 1.5rem 1rem;
-    transition: background .2s, color .2s;
 }
-
 
 header,
 main {
+    position: relative;
+    z-index: 1;
     max-width: 42rem;
     margin: 0 auto;
 }
-
 
 header {
     display: flex;
@@ -55,40 +56,180 @@ header {
     margin-bottom: 1.5rem;
 }
 
-
 h1 {
     margin: 0;
     font-size: 1.6rem;
 }
 
-
 .card {
+    padding: 1.5rem;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .15);
 }
-
 
 [hidden] {
     display: none !important;
 }
 
-
-button {
-    font: inherit;
-    cursor: pointer;
-    border-radius: 8px;
-    padding: .55rem 1rem;
-    border: 2px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+/* ---------- Tropisk bakgrund (stilla) ---------- */
+.tropical {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
 }
 
+.tropical span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: 2.5rem;
+    opacity: .5;
+}
+
+/* ---------- Knappar ---------- */
+button {
+    font: inherit;
+    padding: .55rem 1rem;
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
 
 button.primary {
     background: var(--accent);
     color: var(--accent-text);
     border-color: var(--accent);
     font-weight: bold;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* ---------- Fråga och svarsalternativ ---------- */
+fieldset {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    padding: 0;
+    margin-bottom: .4rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+#hint,
+#progress {
+    margin: 0 0 .75rem;
+    font-size: .9rem;
+    opacity: .8;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .65rem .8rem;
+    margin-bottom: .5rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option input {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.option.locked {
+    cursor: default;
+}
+
+.option.right::after,
+.option.wrong::after {
+    margin-left: auto;
+    font-size: .85rem;
+}
+
+.option.right {
+    border-color: var(--good);
+}
+
+.option.right::after {
+    content: "✓ Rätt svar";
+    color: var(--good);
+}
+
+.option.wrong {
+    border-color: var(--bad);
+}
+
+.option.wrong::after {
+    content: "✗ Fel";
+    color: var(--bad);
+}
+
+/* ---------- Feedback ---------- */
+#feedback {
+    min-height: 1.5rem;
+    font-weight: bold;
+}
+
+/* ---------- Resultat ---------- */
+#result-score {
+    margin: 0 0 .25rem;
+    font-size: 1.8rem;
+}
+
+#result-message {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+#review {
+    padding-left: 1.2rem;
+}
+
+#review li {
+    margin-bottom: .8rem;
+}
+
+#review .mark {
+    font-weight: bold;
+}
+
+#review small {
+    display: block;
+    opacity: .85;
+}
+
+/* ---------- Färger för rätt, fel och betyg ---------- */
+#feedback.right,
+#review .mark.right,
+.grade-good {
+    color: var(--good);
+}
+
+#feedback.wrong,
+#review .mark.wrong,
+.grade-bad {
+    color: var(--bad);
+}
+
+.grade-ok {
+    color: var(--ok);
 }
