@@ -1,0 +1,94 @@
+:root {
+    --bg: #fbf8ef;
+    --text: #1f2430;
+    --card: #ffffff;
+    --border: #d9d3c0;
+    --accent: #f2b705;
+    --accent-text: #1f2430;
+    --good: #1b7f3b;
+    --ok: #b36b00;
+    --bad: #c62828;
+}
+
+
+[data-theme="dark"] {
+    --bg: #14171f;
+    --text: #eef0f5;
+    --card: #1e232e;
+    --border: #3a4152;
+    --accent: #f2b705;
+    --accent-text: #14171f;
+    --good: #5fd283;
+    --ok: #ffb347;
+    --bad: #ff7a7a;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.05rem/1.5 Georgia, "Times New Roman", serif;
+    padding: 1.5rem 1rem;
+    transition: background .2s, color .2s;
+}
+
+
+header,
+main {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: .55rem 1rem;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+}
+
+
+button.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: bold;
+}
