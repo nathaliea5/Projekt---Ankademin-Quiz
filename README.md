@@ -23,14 +23,13 @@ Ett quiz om resor och geografi, byggt med HTML, CSS och JavaScript som en del av
 
 ## Filer
 | Fil | Innehåll |
-|---|---|
 | `index.html` | Sidans struktur: startsida, quiz och resultat |
 | `style.css` | Utseende, färger och dark/light mode |
-| `fragor.js` | Alla frågor och svar |
-| `kod.js` | Quizets logik |
+| `questions.js` | Alla frågor och svar |
+| `index.js` | Quizets logik |
 
 ## Lägga till eller ändra frågor
-Alla frågor ligger i `fragor.js` och har samma form:
+Alla frågor ligger i `questions.js` och har samma form:
 
 ```javascript
 { text: "Vilken stad är Japans huvudstad?", options: ["Kyoto", "Osaka", "Tokyo", "Seoul"], correct: [2] }
